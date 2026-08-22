@@ -609,49 +609,49 @@ const GRAMMAR = [
  examples:[{kr:"저는 친구보다 키가 커요.", ru:"Я выше, чем мой друг."},{kr:"오늘이 어제보다 더 추워요.", ru:"Сегодня холоднее, чем вчера."}],
  note:""},
 
-{id:65, level:"고급", title:"СУЩ + 처럼/같이", meaning:"как, словно",
+{id:65, level:"중급", title:"СУЩ + 처럼/같이", meaning:"как, словно",
  blocks:[["stem","СУЩ"],["ending","처럼/같이"]],
  explanation:"Сравнение по образу/манере — «делать как кто-то». Разницы между 처럼 и 같이 практически нет.",
  examples:[{kr:"알렉스처럼 공부해요.", ru:"Учись, как Алекс."},{kr:"천사같이 착해요.", ru:"Добрая, как ангел."}],
  note:""},
 
-{id:66, level:"고급", title:"СУЩ + 밖에", meaning:"кроме, помимо (только с отрицанием)",
+{id:66, level:"중급", title:"СУЩ + 밖에", meaning:"кроме, помимо (только с отрицанием)",
  blocks:[["stem","СУЩ"],["ending","밖에 + отриц."]],
  explanation:"После 밖에 всегда должен идти отрицательный глагол. По смыслу переводится как «только», но грамматически это отрицательная конструкция — важно не забыть отрицание в конце.",
  examples:[{kr:"돈밖에 없어요.", ru:"Есть только деньги (ничего кроме денег)."},{kr:"저밖에 몰라요.", ru:"Знаю только я (никто, кроме меня)."}],
  note:"Частая ошибка — забыть отрицательную форму глагола после 밖에."},
 
-{id:67, level:"고급", title:"СУЩ + (이)나", meaning:"или; аж (преувеличение)",
+{id:67, level:"중급", title:"СУЩ + (이)나", meaning:"или; аж (преувеличение)",
  blocks:[["stem","СУЩ"],["ending","(이)나"]],
  explanation:"Предлагает выбор между вариантами («это или то») либо подчёркивает удивительно большое количество — «аж».",
  examples:[{kr:"사과나 바나나를 주세요.", ru:"Дайте яблоки или бананы."},{kr:"10시간이나 걸렸어요.", ru:"Это заняло аж 10 часов."}],
  note:""},
 
-{id:68, level:"고급", title:"СУЩ + 마다", meaning:"каждый",
+{id:68, level:"중급", title:"СУЩ + 마다", meaning:"каждый",
  blocks:[["stem","СУЩ"],["ending","마다"]],
  explanation:"Указывает на регулярность/повторяемость — «каждый раз, каждый X».",
  examples:[{kr:"날마다 운동해요.", ru:"Занимаюсь спортом каждый день."},{kr:"사람마다 생각이 달라요.", ru:"У каждого человека своё мнение."}],
  note:""},
 
-{id:69, level:"고급", title:"СУЩ + 라도", meaning:"хотя бы",
+{id:69, level:"중급", title:"СУЩ + 라도", meaning:"хотя бы",
  blocks:[["stem","СУЩ"],["ending","(이)라도"]],
  explanation:"Предлагает не идеальный, но приемлемый вариант — «пусть хотя бы X».",
  examples:[{kr:"물이라도 마셔요.", ru:"Выпейте хотя бы воды."},{kr:"부산이라도 가요.", ru:"Поехали хотя бы в Пусан."}],
  note:""},
 
-{id:70, level:"고급", title:"СУЩ + 만큼", meaning:"настолько же, в такой степени как",
+{id:70, level:"중급", title:"СУЩ + 만큼", meaning:"настолько же, в такой степени как",
  blocks:[["stem","СУЩ"],["ending","만큼"]],
  explanation:"Сравнение степени, а не простое «больше/меньше» — «настолько же X, как…».",
  examples:[{kr:"서울만큼 크지 않아요.", ru:"Не такой большой, как Сеул."},{kr:"하늘만큼 사랑해요.", ru:"Люблю (безгранично), как небо."}],
  note:""},
 
-{id:71, level:"고급", title:"СУЩ + 조차", meaning:"даже (с оттенком упрёка/сожаления)",
+{id:71, level:"중급", title:"СУЩ + 조차", meaning:"даже (с оттенком упрёка/сожаления)",
  blocks:[["stem","СУЩ"],["ending","조차"]],
  explanation:"Похоже на 도 («тоже»), но добавляет эмоцию удивления или разочарования — «вот уж кто-кто, но даже...». Обычно идёт с отрицательным смыслом.",
  examples:[{kr:"친구조차 도와주지 않았어요.", ru:"Даже друзья не помогли."},{kr:"이름조차 몰라요.", ru:"Даже имени не знаю."}],
  note:""},
 
-{id:72, level:"고급", title:"СУЩ + (이)야말로", meaning:"именно, как раз таки",
+{id:72, level:"중급", title:"СУЩ + (이)야말로", meaning:"именно, как раз таки",
  blocks:[["stem","СУЩ"],["ending","(이)야말로"]],
  explanation:"Самая редкая и книжная из вспомогательных частиц — сильное выделение, «именно вот этот, а не кто-то другой».",
  examples:[{kr:"당신이야말로 제 친구예요.", ru:"Именно вы — мой друг."},{kr:"한국어야말로 제일 어려워요.", ru:"Именно корейский — самый сложный."}],
@@ -721,7 +721,7 @@ function renderTabs(){
   LEVELS.forEach(lv=>{
     const t = document.createElement('div');
     t.className = 'tab' + (activeLevel===lv ? ' active' : '');
-    t.textContent = lv;
+    t.textContent = lv === "고급" ? "고급 🔜" : lv;
     t.onclick = ()=>{ activeLevel = lv; renderTabs(); renderList(); };
     tabsEl.appendChild(t);
   });
@@ -759,7 +759,11 @@ function renderList(){
   const items = GRAMMAR.filter(matches);
   listEl.innerHTML = "";
   if(items.length===0){
-    listEl.innerHTML = '<div class="empty-state">Ничего не найдено. Попробуйте другой запрос.</div>';
+    if(activeLevel==="고급" && !query){
+      listEl.innerHTML = '<div class="empty-state">🔜 Раздел 고급 в разработке — скоро сюда добавятся продвинутые конструкции.</div>';
+    } else {
+      listEl.innerHTML = '<div class="empty-state">Ничего не найдено. Попробуйте другой запрос.</div>';
+    }
     return;
   }
   items.forEach(item=>{
@@ -782,9 +786,7 @@ function renderList(){
         <div class="formula-mosaic">${mosaicHtml}</div>
       </div>
     `;
-    card.querySelector('.g-card-top').onclick = ()=> openDetail(item);
-    card.querySelector('.g-card-meaning-row').onclick = ()=> openDetail(item);
-    card.querySelector('.formula-mosaic').onclick = ()=> openDetail(item);
+    card.onclick = ()=> openDetail(item);
     listEl.appendChild(card);
   });
 }
